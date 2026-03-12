@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>高饱和度插画海报生成器 - 古月AI智能体</title>
+<style>
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+    font-family:"Microsoft YaHei",sans-serif;
+}
+body{
+    background: linear-gradient(135deg,#0f172a,#1e293b,#020617);
+    color:#fff;
+    padding:40px;
+    min-height:100vh;
+}
+.container{
+    max-width:1200px;
+    margin:auto;
+}
+h1{
+    text-align:center;
+    font-size:32px;
+    margin-bottom:30px;
+    letter-spacing:2px;
+}
+.inputBox{
+    background:#0f172a;
+    padding:25px;
+    border-radius:10px;
+    margin-bottom:30px;
+    box-shadow:0 0 20px rgba(0,0,0,0.4);
+}
+.inputBox input,
+.inputBox textarea{
+    width:100%;
+    padding:12px;
+    margin-bottom:15px;
+    border:none;
+    border-radius:6px;
+    font-size:16px;
+}
+.inputBox textarea{
+    height:80px;
+    resize:none;
+}
+button{
+    background:#3b82f6;
+    border:none;
+    padding:12px 20px;
+    border-radius:6px;
+    color:#fff;
+    font-size:16px;
+    cursor:pointer;
+}
+button:hover{
+    background:#2563eb;
+}
+.result{
+    margin-top:20px;
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(450px,1fr));
+    gap:20px;
+}
+.card{
+    background:#020617;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 0 15px rgba(0,0,0,0.4);
+    position:relative;
+    line-height:1.7;
+}
+.copyBtn{
+    position:absolute;
+    right:15px;
+    top:15px;
+    background:#22c55e;
+    padding:6px 12px;
+    font-size:14px;
+    border-radius:5px;
+    cursor:pointer;
+}
+.copyBtn:hover{
+    background:#16a34a;
+}
+.number{
+    font-size:18px;
+    color:#38bdf8;
+    margin-bottom:8px;
+}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>高饱和度插画海报生成器 - 古月AI智能体</h1>
+<div class="inputBox">
+    <input id="title" placeholder="输入海报主题">
+    <input id="subtitle" placeholder="输入海报副标题">
+    <input id="type" placeholder="输入海报类型（如品牌宣传 / 节日活动 / 产品推广）">
+    <textarea id="content" placeholder="输入辅助文字/说明/口号等内容（可选）"></textarea>
+    <button onclick="generate()">生成 20 组提示词</button>
+</div>
+<div id="result" class="result"></div>
+</div>
+
+<script>
+function random(arr){
+    return arr[Math.floor(Math.random()*arr.length)]
+}
+
+function generate(){
+    let title = document.getElementById("title").value.trim();
+    let subtitle = document.getElementById("subtitle").value.trim();
+    let type = document.getElementById("type").value.trim();
+    let content = document.getElementById("content").value.trim();
+    
+    if(!title){ alert("请输入海报主题"); return; }
+    if(!subtitle){ alert("请输入海报副标题"); return; }
+    if(!type){ alert("请输入海报类型"); return; }
+
+    let assist = [
+        "新品发布","限时活动","热卖推荐","特别企划",
+        "限量优惠","潮流风格","城市生活","品牌推荐",
+        "艺术展览","夏日限定","粉丝福利","创意手作",
+        "手绘装饰","视觉冲击","趣味互动","周末活动"
+    ];
+
+    let visuals = [
+        "手绘人物","动物卡通","产品展示","装饰符号",
+        "手绘图案","抽象元素","城市街景","复古物件",
+        "植物插画","小物件组合"
+    ];
+
+    let technique = [
+        "简洁轮廓线","高饱和度色彩填充","卡通阴影","细节纹理刻画",
+        "平面构图","渐变上色","光影柔和","透视表现"
+    ];
+
+    let layout = [
+        "主标题居中大字","副标题在主标题下方","辅助文字环绕画面",
+        "标题占画面30%","手写风字体","卡通风格字体"
+    ];
+
+    let result = document.getElementById("result");
+    result.innerHTML="";
+
+    for(let i=1;i<=20;i++){
+        let assistText = content ? content : random(assist);
+        let text = `主标题：${title}，
+副标题：${subtitle}，
+海报类型：${type}，
+辅助文字：${assistText}，
+核心视觉元素：${random(visuals)}、${random(visuals)}、${random(visuals)}，
+插画手法：${random(technique)}、${random(technique)}、${random(technique)}，
+文字布局：${random(layout)}、${random(layout)}，
+风格：二维插画风、绘本感、色彩鲜明、高饱和度、光影柔和、层次丰富。`;
+
+        let card = document.createElement("div");
+        card.className="card";
+        card.innerHTML=`
+            <div class="number">提示词 ${i}</div>
+            <button class="copyBtn" onclick="copyText(this)">复制</button>
+            <div>${text}</div>
+        `;
+        result.appendChild(card);
+    }
+}
+
+function copyText(btn){
+    let text = btn.parentElement.innerText.replace("复制","");
+    navigator.clipboard.writeText(text);
+    btn.innerText="已复制";
+    setTimeout(()=>{
+        btn.innerText="复制";
+    },3000);
+}
+</script>
+</body>
+</html>
